@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 34 81% 95%;
+    --foreground: 24 9.8% 10%;
+    --card: 34 81% 97%;
+    --card-foreground: 24 9.8% 10%;
+    --popover: 34 81% 97%;
+    --popover-foreground: 24 9.8% 10%;
+    --primary: 12 73% 52%;
+    --primary-foreground: 34 81% 98%;
+    --secondary: 34 77% 90%;
+    --secondary-foreground: 24 9.8% 10%;
+    --muted: 34 77% 90%;
+    --muted-foreground: 25 5.3% 44.7%;
+    --accent: 34 77% 85%;
+    --accent-foreground: 24 9.8% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 34 77% 88%;
+    --input: 34 77% 88%;
+    --ring: 12 73% 52%;
+    --chart-1: 12 73% 52%;
+    --chart-2: 160 50% 45%;
+    --chart-3: 34 77% 85%;
+    --chart-4: 34 81% 95%;
+    --chart-5: 24 9.8% 10%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 24 9.8% 10%;
+    --foreground: 0 0% 98%;
+    --card: 24 9.8% 12%;
+    --card-foreground: 0 0% 98%;
+    --popover: 24 9.8% 10%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 12 73% 52%;
+    --primary-foreground: 34 81% 98%;
+    --secondary: 24 5.4% 18.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 24 5.4% 18.9%;
+    --muted-foreground: 24 5.3% 64.7%;
+    --accent: 24 5.4% 18.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 24 5.4% 18.9%;
+    --input: 24 5.4% 18.9%;
+    --ring: 12 73% 52%;
+    --chart-1: 12 73% 52%;
+    --chart-2: 160 50% 45%;
+    --chart-3: 34 77% 85%;
+    --chart-4: 34 81% 95%;
+    --chart-5: 0 0% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  section {
+    @apply w-full py-12 md:py-24 lg:py-32;
+  }
+}
