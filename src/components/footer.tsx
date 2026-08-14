@@ -1,7 +1,18 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Phone, Mail, MapPin } from 'lucide-react';
+import { Phone, Mail, MapPin, UserCheck } from 'lucide-react';
 import WhatsAppIcon from './icons/whatsapp-icon';
+import { FacebookIcon, TikTokIcon } from './icons/social-icons';
+
+// =========================================================================
+// SOCIAL MEDIA LINKS CONFIGURATION:
+// You can paste your official social media URLs directly into these constants:
+// =========================================================================
+export const SOCIAL_LINKS = {
+  facebook: 'https://www.facebook.com', // <-- Paste your Facebook page URL here
+  tiktok: 'https://www.tiktok.com',     // <-- Paste your TikTok profile URL here
+  whatsapp: 'https://wa.me/254797119986', // <-- Primary WhatsApp booking link
+};
 
 const Footer = () => {
   return (
@@ -23,6 +34,46 @@ const Footer = () => {
             <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed max-w-sm">
               Kisii County&apos;s premier outside catering service. Crafting unforgettable wedding banquets, corporate dining, and authentic African delicacies.
             </p>
+            <div className="pt-1 flex items-center gap-2 text-xs text-neutral-300">
+              <UserCheck className="h-4 w-4 text-primary shrink-0" />
+              <span>Director & CEO: <strong className="text-white font-semibold">Ferdnant Sasati</strong></span>
+            </div>
+
+            {/* Social Media Links (TikTok & Facebook) */}
+            <div className="pt-2">
+              <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2.5">
+                Follow Us
+              </div>
+              <div className="flex items-center gap-3">
+                <a
+                  href={SOCIAL_LINKS.facebook}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Riziki Caterers on Facebook"
+                  className="h-9 w-9 rounded-full bg-neutral-800 hover:bg-[#1877F2] text-neutral-300 hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm hover:scale-110"
+                >
+                  <FacebookIcon className="h-4 w-4" />
+                </a>
+                <a
+                  href={SOCIAL_LINKS.tiktok}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Riziki Caterers on TikTok"
+                  className="h-9 w-9 rounded-full bg-neutral-800 hover:bg-neutral-950 text-neutral-300 hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm border border-neutral-700 hover:border-pink-500 hover:scale-110"
+                >
+                  <TikTokIcon className="h-4 w-4" />
+                </a>
+                <a
+                  href={SOCIAL_LINKS.whatsapp}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat with Riziki Caterers on WhatsApp"
+                  className="h-9 w-9 rounded-full bg-neutral-800 hover:bg-[#25D366] text-neutral-300 hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm hover:scale-110"
+                >
+                  <WhatsAppIcon className="h-4 w-4" />
+                </a>
+              </div>
+            </div>
           </div>
 
           {/* Quick Links */}
@@ -54,22 +105,28 @@ const Footer = () => {
           {/* Contact Summary */}
           <div className="space-y-3">
             <h4 className="font-headline text-sm font-bold text-white uppercase tracking-wider">Get in Touch</h4>
-            <div className="space-y-2 text-xs sm:text-sm text-neutral-400">
-              <a href="tel:+254797119986" className="flex items-center gap-2 hover:text-white transition-colors">
-                <Phone className="h-4 w-4 text-primary shrink-0" />
-                <span>+254 797 119 986</span>
-              </a>
+            <div className="space-y-2.5 text-xs sm:text-sm text-neutral-400">
+              {/* Primary Line & WhatsApp */}
               <a href="https://wa.me/254797119986" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
-                <WhatsAppIcon className="h-4 w-4 shrink-0" />
-                <span>WhatsApp Booking</span>
+                <WhatsAppIcon className="h-4 w-4 shrink-0 text-[#25D366]" />
+                <span>0797119986 (WhatsApp)</span>
               </a>
-              <a href="mailto:zakayooshome254@gmail.com" className="flex items-center gap-2 hover:text-white transition-colors">
+
+              {/* Secondary Line */}
+              <a href="tel:0712311141" className="flex items-center gap-2 hover:text-white transition-colors">
+                <Phone className="h-4 w-4 text-primary shrink-0" />
+                <span>0712311141 (Direct Line)</span>
+              </a>
+
+              {/* Email Address */}
+              <a href="mailto:fednardsasati@gmail.com" className="flex items-center gap-2 hover:text-white transition-colors">
                 <Mail className="h-4 w-4 text-primary shrink-0" />
-                <span className="truncate">zakayooshome254@gmail.com</span>
+                <span className="truncate">fednardsasati@gmail.com</span>
               </a>
+
               <div className="flex items-center gap-2 text-neutral-400 pt-1">
                 <MapPin className="h-4 w-4 text-primary shrink-0" />
-                <span>Kisii Town, Kenya</span>
+                <span>Jogoo, Kisii, Kenya</span>
               </div>
             </div>
           </div>
@@ -77,9 +134,9 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 border-t border-neutral-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-500 text-center sm:text-left">
-          <p>© {new Date().getFullYear()} Riziki Caterers. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Riziki Caterers. Under Leadership of Director Ferdnant Sasati.</p>
           <p className="flex items-center gap-1">
-            <span>Crafted with pride for memorable moments</span>
+            <span>Jogoo, Kisii County • Kenya</span>
           </p>
         </div>
       </div>

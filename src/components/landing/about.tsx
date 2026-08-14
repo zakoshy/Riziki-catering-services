@@ -32,8 +32,14 @@ const About = () => {
             <h2 className="font-headline text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight text-foreground">
               Our Story of Passion, Flavor & Impeccable Hospitality
             </h2>
+            <div className="p-4 rounded-xl bg-primary/5 border border-primary/20 space-y-2">
+              <span className="text-xs font-bold uppercase tracking-wider text-primary">The Meaning of Riziki</span>
+              <p className="text-sm sm:text-base text-foreground font-medium italic leading-relaxed">
+                Derived from the rich Kiswahili word <strong className="font-bold text-primary not-italic">&ldquo;Riziki&rdquo;</strong>, which signifies <em>daily sustenance, livelihood, and divine provision</em>. In African tradition and Swahili culture, Riziki represents the blessed gift of nourishment that brings families, friends, and communities together around the dining table.
+              </p>
+            </div>
             <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
-              Riziki Catering was born from a deep-rooted love for exceptional food and the joy of bringing communities together. Founded in the heart of Kisii County, we have grown into one of Western Kenya&apos;s most reputable catering brands.
+              True to our name, Riziki Catering was born in Jogoo, Kisii County, with a deep calling to honor this tradition—providing wholesome, richly flavored, and bountiful feasts for life&apos;s most cherished milestones.
             </p>
             <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
               From intimate family celebrations to grand high-profile weddings and corporate banquets, we take pride in using only the freshest locally sourced ingredients, authentic spices, and flawless event coordination.

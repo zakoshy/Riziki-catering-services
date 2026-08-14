@@ -137,11 +137,14 @@ const Header = () => {
                   Chat on WhatsApp
                 </a>
               </Button>
-              <div className="pt-2 text-center text-xs text-muted-foreground flex items-center justify-center gap-1.5">
-                <Phone className="h-3.5 w-3.5" />
-                <a href="tel:+254797119986" className="hover:underline font-medium">
-                  +254 797 119 986
-                </a>
+              <div className="pt-2 text-center text-xs text-muted-foreground flex flex-col items-center justify-center gap-1">
+                <div className="flex items-center gap-1.5 font-medium">
+                  <Phone className="h-3.5 w-3.5 text-primary" />
+                  <a href="tel:+254797119986" className="hover:underline">0797119986</a>
+                  <span>/</span>
+                  <a href="tel:0712311141" className="hover:underline">0712311141</a>
+                </div>
+                <div className="text-[11px] text-muted-foreground">Director & CEO: Ferdnant Sasati</div>
               </div>
             </div>
           </div>

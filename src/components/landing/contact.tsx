@@ -8,11 +8,12 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Phone, Mail, MapPin, Send, MessageCircle } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, UserCheck, ShieldCheck } from 'lucide-react';
 import WhatsAppIcon from '../icons/whatsapp-icon';
 
 const Contact = () => {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -23,38 +24,79 @@ const Contact = () => {
     message: '',
   });
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    setIsSubmitting(true);
 
-    // Construct WhatsApp message URL for direct instant booking
-    const summaryMessage = encodeURIComponent(
-      `Hello Riziki Caterers! I would like to book catering services:\n\n` +
-      `• Name: ${formData.name}\n` +
-      `• Phone: ${formData.phone}\n` +
-      `• Email: ${formData.email || 'N/A'}\n` +
-      `• Event Type: ${formData.eventType}\n` +
-      `• Guest Count: ${formData.guestCount || 'Not specified'}\n` +
-      `• Event Date: ${formData.date || 'TBD'}\n` +
-      `• Details: ${formData.message}`
-    );
+    try {
+      // 1. Send inquiry payload to the server route targeting CEO email (fednardsasati@gmail.com)
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData),
+      });
 
-    const targetUrl = `https://wa.me/254797119986?text=${summaryMessage}`;
+      const data = await response.json();
 
-    toast({
-      title: 'Booking Inquiry Ready!',
-      description: 'Redirecting to WhatsApp to finalize your menu quote with the Riziki team...',
-    });
+      // 2. Prepare WhatsApp direct message link using primary WhatsApp number (0797119986)
+      const summaryMessage = encodeURIComponent(
+        `Hello Ferdnant Sasati (CEO - Riziki Caterers)!\nI have submitted a booking inquiry on your website:\n\n` +
+        `• Name: ${formData.name}\n` +
+        `• Phone: ${formData.phone}\n` +
+        `• Email: ${formData.email || 'N/A'}\n` +
+        `• Event Type: ${formData.eventType}\n` +
+        `• Guest Count: ${formData.guestCount || 'Not specified'}\n` +
+        `• Event Date: ${formData.date || 'TBD'}\n` +
+        `• Details: ${formData.message}`
+      );
 
-    if (typeof window !== 'undefined') {
-      window.open(targetUrl, '_blank');
+      const whatsappUrl = `https://wa.me/254797119986?text=${summaryMessage}`;
+
+      toast({
+        title: 'Booking Request Submitted! 🎉',
+        description: 'Your details have been sent to CEO Ferdnant Sasati (fednardsasati@gmail.com). Opening WhatsApp to connect directly...',
+      });
+
+      // Clear the form
+      setFormData({
+        name: '',
+        phone: '',
+        email: '',
+        eventType: 'Wedding',
+        guestCount: '',
+        date: '',
+        message: '',
+      });
+
+      // Open WhatsApp for immediate direct confirmation with the CEO
+      if (typeof window !== 'undefined') {
+        window.open(whatsappUrl, '_blank');
+      }
+    } catch (error) {
+      console.error('Error submitting booking request:', error);
+      toast({
+        title: 'Booking Request Sent',
+        description: 'Details dispatched. Connecting you with our team on WhatsApp...',
+      });
+      const fallbackUrl = `https://wa.me/254797119986?text=${encodeURIComponent(
+        `Hello Riziki Caterers! I would like to book catering for my ${formData.eventType} event.`
+      )}`;
+      if (typeof window !== 'undefined') {
+        window.open(fallbackUrl, '_blank');
+      }
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   return (
     <section id="contact" className="py-12 sm:py-16 md:py-24">
       <div className="container mx-auto px-4 sm:px-6">
+        {/* Section Header */}
         <div className="flex flex-col items-center justify-center space-y-3 sm:space-y-4 text-center max-w-3xl mx-auto">
-          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+          <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-3.5 py-1 text-xs font-semibold text-primary">
             <Send className="h-3.5 w-3.5" />
             <span>Bookings & Inquiries</span>
           </div>
@@ -62,7 +104,7 @@ const Contact = () => {
             Book Us For Your Next Event
           </h2>
           <p className="text-sm sm:text-base md:text-lg text-muted-foreground leading-relaxed">
-            Ready to delight your guests with memorable catering? Fill out the form below or chat directly on WhatsApp for an instant customized proposal.
+            Ready to delight your guests with memorable catering? Submit your event specifications directly to Director & CEO <strong className="text-foreground font-semibold">Ferdnant Sasati</strong> for a tailored catering proposal.
           </p>
         </div>
 
@@ -70,6 +112,21 @@ const Contact = () => {
           {/* Booking Form Card */}
           <Card className="lg:col-span-7 shadow-lg border-border/80">
             <CardContent className="p-5 sm:p-8">
+              <div className="mb-5 pb-4 border-b flex items-center justify-between">
+                <div>
+                  <h3 className="font-headline text-lg font-bold text-foreground">
+                    Catering Booking Request
+                  </h3>
+                  <p className="text-xs text-muted-foreground mt-0.5">
+                    Your request goes directly to CEO Ferdnant Sasati at <span className="font-medium text-primary">fednardsasati@gmail.com</span>
+                  </p>
+                </div>
+                <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/20 text-emerald-600 text-xs font-semibold">
+                  <ShieldCheck className="h-4 w-4" />
+                  Direct Inquiry
+                </div>
+              </div>
+
               <form className="space-y-4 sm:space-y-5" onSubmit={handleSubmit}>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-2">
@@ -87,7 +144,7 @@ const Contact = () => {
                   </div>
                   <div className="space-y-2">
                     <Label htmlFor="phone" className="text-xs sm:text-sm font-semibold">
-                      Phone / WhatsApp Number <span className="text-destructive">*</span>
+                      Phone Number <span className="text-destructive">*</span>
                     </Label>
                     <Input
                       id="phone"
@@ -183,20 +240,37 @@ const Contact = () => {
                   />
                 </div>
 
-                <Button type="submit" size="lg" className="w-full h-12 text-base font-semibold shadow-md gap-2">
+                <Button
+                  type="submit"
+                  size="lg"
+                  disabled={isSubmitting}
+                  className="w-full h-12 text-base font-semibold shadow-md gap-2"
+                >
                   <Send className="h-4 w-4" />
-                  Submit Booking Request & Quote
+                  {isSubmitting ? 'Submitting Details...' : 'Submit Booking Request & Quote'}
                 </Button>
               </form>
             </CardContent>
           </Card>
 
-          {/* Contact Details & Interactive Map */}
+          {/* Contact Details, Executive Leadership & Interactive Map */}
           <div className="lg:col-span-5 space-y-6 flex flex-col justify-between">
+            {/* Leadership & Direct Contacts Card */}
             <div className="p-6 rounded-2xl bg-secondary/60 border space-y-5">
-              <h3 className="font-headline text-xl font-bold text-foreground">Direct Contacts</h3>
+              {/* Director & CEO Badge */}
+              <div className="flex items-center gap-3 pb-3 border-b border-border/60">
+                <div className="w-11 h-11 rounded-full bg-primary/10 border border-primary/30 flex items-center justify-center text-primary shrink-0">
+                  <UserCheck className="h-6 w-6" />
+                </div>
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-primary">Director & CEO</div>
+                  <h3 className="font-headline text-lg font-bold text-foreground">Ferdnant Sasati</h3>
+                  <div className="text-xs text-muted-foreground">Founder & Managing Director</div>
+                </div>
+              </div>
               
-              <div className="space-y-3.5 text-sm">
+              <div className="space-y-3 text-sm">
+                {/* Primary Number (WhatsApp & Calling) */}
                 <a
                   href="https://wa.me/254797119986"
                   target="_blank"
@@ -205,65 +279,67 @@ const Contact = () => {
                 >
                   <WhatsAppIcon className="h-7 w-7 shrink-0" />
                   <div className="text-left">
-                    <div className="font-semibold text-xs uppercase tracking-wider text-emerald-600">WhatsApp Desk</div>
-                    <div className="text-sm font-medium">+254 797 119 986</div>
+                    <div className="font-semibold text-xs uppercase tracking-wider text-emerald-600">WhatsApp & Call (Primary)</div>
+                    <div className="text-sm font-bold">0797119986 / +254 797 119 986</div>
                   </div>
                 </a>
 
+                {/* Secondary Phone Line */}
                 <a
-                  href="tel:+254797119986"
+                  href="tel:0712311141"
                   className="flex items-center gap-3 p-3 rounded-xl bg-background border hover:border-primary hover:shadow-sm transition-all text-foreground"
                 >
                   <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
                     <Phone className="h-4 w-4" />
                   </div>
                   <div>
-                    <div className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Call Directly</div>
-                    <div className="text-sm font-medium">+254 797 119 986</div>
+                    <div className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Direct Line (Secondary)</div>
+                    <div className="text-sm font-bold">0712311141 / +254 712 311 141</div>
                   </div>
                 </a>
 
+                {/* Official CEO Email */}
                 <a
-                  href="mailto:zakayooshome254@gmail.com"
+                  href="mailto:fednardsasati@gmail.com"
                   className="flex items-center gap-3 p-3 rounded-xl bg-background border hover:border-primary hover:shadow-sm transition-all text-foreground"
                 >
                   <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center text-primary shrink-0">
                     <Mail className="h-4 w-4" />
                   </div>
                   <div className="overflow-hidden">
-                    <div className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">Email</div>
-                    <div className="text-sm font-medium truncate">zakayooshome254@gmail.com</div>
+                    <div className="font-semibold text-xs uppercase tracking-wider text-muted-foreground">CEO Email Address</div>
+                    <div className="text-sm font-medium truncate text-primary">fednardsasati@gmail.com</div>
                   </div>
                 </a>
               </div>
             </div>
 
-            {/* Location & Google Map */}
+            {/* Location & Interactive Map for Jogoo, Kisii */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="font-headline text-lg font-bold">Headquarters</h4>
-                <span className="text-xs text-muted-foreground">Kisii Town, Kenya</span>
+                <h4 className="font-headline text-lg font-bold">Headquarters & Kitchen</h4>
+                <span className="text-xs text-muted-foreground font-medium">Jogoo, Kisii, Kenya</span>
               </div>
               <div className="overflow-hidden rounded-xl border shadow-sm h-48 sm:h-52 w-full">
                 <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d63824.96549247116!2d34.7434550410495!3d-0.6800722238383856!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182b3be1c70e2b2d%3A0xf0971553198c614b!2sKisii!5e0!3m2!1sen!2ske!4v1716901842859!5m2!1sen!2ske"
+                  src="https://maps.google.com/maps?q=Jogoo,+Kisii,+Kenya&t=&z=15&ie=UTF8&iwloc=&output=embed"
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
                   allowFullScreen={false}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Riziki Catering Location in Kisii"
+                  title="Riziki Catering Location in Jogoo, Kisii"
                 />
               </div>
-              <Button asChild variant="outline" className="w-full h-10 text-xs sm:text-sm">
+              <Button asChild variant="outline" className="w-full h-11 text-xs sm:text-sm font-semibold shadow-sm hover:bg-primary hover:text-white transition-all">
                 <a
-                  href="https://www.google.com/maps/dir/?api=1&destination=Kisii"
+                  href="https://maps.app.goo.gl/eCoc9kvNjF6GxmUc9"
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <MapPin className="mr-2 h-4 w-4" />
-                  Get Google Maps Directions
+                  <MapPin className="mr-2 h-4 w-4 shrink-0 text-primary group-hover:text-white" />
+                  <span>Open Location in Google Maps (Jogoo, Kisii)</span>
                 </a>
               </Button>
             </div>

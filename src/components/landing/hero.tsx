@@ -10,9 +10,13 @@ import WhatsAppIcon from '@/components/icons/whatsapp-icon';
 import { Award, Utensils, Sparkles } from 'lucide-react';
 
 const heroImages = [
-  { src: '/riziki0.jpg', alt: 'A delicious spread of catered food', hint: 'catering spread' },
-  { src: '/riziki3.jpg', alt: 'A close-up of a plated meal', hint: 'plated meal' },
-  { src: '/riziki4.jpg', alt: 'Guests enjoying a catered event', hint: 'event guests' },
+  { src: '/fedi1.jpeg', alt: 'Riziki Caterers Outdoor Catering Feast', hint: 'outdoor banquet buffet' },
+  { src: '/fedi2.jpeg', alt: 'Delicious Catering Setup and Food Service', hint: 'catering food presentation' },
+  { src: '/fedi3.jpeg', alt: 'Gourmet Dish Presentation and Catering', hint: 'plated dish catering' },
+  { src: '/fedi4.jpeg', alt: 'Event Guests and Banquet Buffet Line', hint: 'event dining banquet' },
+  { src: '/fedi5.jpeg', alt: 'Catering Team and Food Preparation', hint: 'catering hospitality team' },
+  { src: '/fedi6.jpeg', alt: 'Grand Event Catering and Food Warmers', hint: 'banquet warmers food' },
+  { src: '/food1.jpg', alt: 'A delicious spread of catered food', hint: 'catering spread' },
 ];
 
 const Hero = () => {

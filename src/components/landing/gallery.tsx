@@ -6,6 +6,19 @@ import { Button } from '@/components/ui/button';
 import { Camera, ChevronDown, ChevronUp, Eye } from 'lucide-react';
 
 const allGalleryImages = [
+  { src: '/fedi1.jpeg', alt: 'Grand Outdoor Catering Banquet', hint: 'outdoor banquet buffet', label: 'Grand Outdoor Feast' },
+  { src: '/fedi2.jpeg', alt: 'Catering Buffet Presentation and Delicacies', hint: 'buffet spread', label: 'Buffet Setup & Plating' },
+  { src: '/fedi3.jpeg', alt: 'Specialty African and Continental Dish Plating', hint: 'plated gourmet food', label: 'Culinary Specialties' },
+  { src: '/fedi4.jpeg', alt: 'Guests Enjoying Catered Meal', hint: 'event guests dining', label: 'Memorable Banquets' },
+  { src: '/fedi5.jpeg', alt: 'Professional Riziki Catering Hospitality Team', hint: 'catering team hospitality', label: 'Hospitality Crew' },
+  { src: '/fedi6.jpeg', alt: 'Chafing Dishes and Hot Food Warmers', hint: 'food warmers chafing', label: 'Chafing Warmers Line' },
+  { src: '/fedi7.jpeg', alt: 'Fresh Ingredients and Kitchen Preparation', hint: 'kitchen preparation', label: 'Fresh Gourmet Prep' },
+  { src: '/fedi8.jpeg', alt: 'Wedding Reception Catering Setup', hint: 'wedding catering', label: 'Wedding Banquet' },
+  { src: '/fedi9.jpeg', alt: 'Authentic Kenyan Meat & BBQ Specialties', hint: 'nyama choma barbecue', label: 'Live BBQ & Grills' },
+  { src: '/fedi10.jpeg', alt: 'Corporate Event Catering Spread', hint: 'corporate catering', label: 'Corporate Gala Spread' },
+  { src: '/fedi11.jpeg', alt: 'Traditional Celebration Catering Feast', hint: 'traditional event catering', label: 'Traditional Celebrations' },
+  { src: '/fedi12.jpeg', alt: 'Banquet Table Arrangement and Dining', hint: 'dining table arrangement', label: 'Banquet Dining Elegance' },
+  { src: '/fedi13.jpeg', alt: 'Gourmet Desserts and Side Accompaniments', hint: 'catering accompaniments', label: 'Side Dishes & Accompaniments' },
   { src: '/riziki1.jpg', alt: 'Plated Catering Dish Presentation', hint: 'plated dish', label: 'Buffet Main Course' },
   { src: '/osho1.jpg', alt: 'Buffet spread for outdoor event', hint: 'buffet spread', label: 'Outdoor Banquet' },
   { src: '/osho2.jpg', alt: 'Catering staff serving food to guests', hint: 'serving food', label: 'Professional Hospitality' },
