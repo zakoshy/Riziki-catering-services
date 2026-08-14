@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -8,12 +8,34 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useToast } from '@/hooks/use-toast';
-import { Phone, Mail, MapPin, Send, UserCheck, ShieldCheck } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, UserCheck, ShieldCheck, Navigation, Compass, LocateFixed, CheckCircle2 } from 'lucide-react';
 import WhatsAppIcon from '../icons/whatsapp-icon';
+
+// Coordinates for Riziki Caterers in Jogoo, Kisii
+const JOGOO_COORDS = { lat: -0.6865, lng: 34.7765 };
+
+// Haversine distance calculator in KM
+function calculateDistanceKm(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const R = 6371; // Earth radius in km
+  const dLat = ((lat2 - lat1) * Math.PI) / 180;
+  const dLon = ((lon2 - lon1) * Math.PI) / 180;
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos((lat1 * Math.PI) / 180) *
+      Math.cos((lat2 * Math.PI) / 180) *
+      Math.sin(dLon / 2) *
+      Math.sin(dLon / 2);
+  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  return Math.round(R * c * 10) / 10;
+}
 
 const Contact = () => {
   const { toast } = useToast();
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [userLocation, setUserLocation] = useState<{ lat: number; lng: number } | null>(null);
+  const [locationStatus, setLocationStatus] = useState<'idle' | 'detecting' | 'found' | 'denied'>('idle');
+  const [distanceKm, setDistanceKm] = useState<number | null>(null);
+
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -23,6 +45,36 @@ const Contact = () => {
     date: '',
     message: '',
   });
+
+  // Attempt to detect user location on load for default routing
+  useEffect(() => {
+    detectUserLocation();
+  }, []);
+
+  const detectUserLocation = () => {
+    if (typeof window !== 'undefined' && 'geolocation' in navigator) {
+      setLocationStatus('detecting');
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const userPos = {
+            lat: position.coords.latitude,
+            lng: position.coords.longitude,
+          };
+          setUserLocation(userPos);
+          setLocationStatus('found');
+          const dist = calculateDistanceKm(userPos.lat, userPos.lng, JOGOO_COORDS.lat, JOGOO_COORDS.lng);
+          setDistanceKm(dist);
+        },
+        (error) => {
+          console.warn('Geolocation access declined or unavailable:', error.message);
+          setLocationStatus('denied');
+        },
+        { timeout: 8000, enableHighAccuracy: true }
+      );
+    } else {
+      setLocationStatus('denied');
+    }
+  };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -314,34 +366,93 @@ const Contact = () => {
               </div>
             </div>
 
-            {/* Location & Interactive Map for Jogoo, Kisii */}
+            {/* Location & Interactive Route Map from User to Jogoo, Kisii */}
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <h4 className="font-headline text-lg font-bold">Headquarters & Kitchen</h4>
-                <span className="text-xs text-muted-foreground font-medium">Jogoo, Kisii, Kenya</span>
+                <div>
+                  <h4 className="font-headline text-lg font-bold">Directions & Headquarters</h4>
+                  <span className="text-xs text-muted-foreground font-medium">Jogoo, Kisii, Kenya</span>
+                </div>
+
+                {/* Geolocation status indicator and manual trigger */}
+                <button
+                  type="button"
+                  onClick={detectUserLocation}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary hover:bg-primary/20 transition-colors border border-primary/20"
+                  title="Detect your current location for live directions"
+                >
+                  <LocateFixed className={`h-3.5 w-3.5 ${locationStatus === 'detecting' ? 'animate-spin' : ''}`} />
+                  <span>
+                    {locationStatus === 'found'
+                      ? 'GPS Active'
+                      : locationStatus === 'detecting'
+                      ? 'Locating...'
+                      : 'Locate Me'}
+                  </span>
+                </button>
               </div>
-              <div className="overflow-hidden rounded-xl border shadow-sm h-48 sm:h-52 w-full">
+
+              {/* Live Distance & Route Banner */}
+              {locationStatus === 'found' && (
+                <div className="flex items-center justify-between px-3 py-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-500/20 text-xs text-emerald-700 dark:text-emerald-300 animate-in fade-in duration-300">
+                  <div className="flex items-center gap-2">
+                    <Navigation className="h-4 w-4 shrink-0 text-emerald-600" />
+                    <span>
+                      Route to Jogoo, Kisii: <strong>~{distanceKm} km</strong> from your device
+                    </span>
+                  </div>
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-emerald-600">
+                    Live Route
+                  </span>
+                </div>
+              )}
+
+              {/* Map View Container */}
+              <div className="overflow-hidden rounded-xl border shadow-sm h-52 sm:h-60 w-full relative bg-muted">
                 <iframe
-                  src="https://maps.google.com/maps?q=Jogoo,+Kisii,+Kenya&t=&z=15&ie=UTF8&iwloc=&output=embed"
+                  src={
+                    userLocation
+                      ? `https://maps.google.com/maps?saddr=${userLocation.lat},${userLocation.lng}&daddr=Jogoo,+Kisii,+Kenya&output=embed`
+                      : `https://maps.google.com/maps?q=Jogoo,+Kisii,+Kenya&t=&z=15&ie=UTF8&iwloc=&output=embed`
+                  }
                   width="100%"
                   height="100%"
                   style={{ border: 0 }}
                   allowFullScreen={false}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
-                  title="Riziki Catering Location in Jogoo, Kisii"
+                  title="Direction route from your location to Riziki Catering headquarters in Jogoo, Kisii"
                 />
               </div>
-              <Button asChild variant="outline" className="w-full h-11 text-xs sm:text-sm font-semibold shadow-sm hover:bg-primary hover:text-white transition-all">
-                <a
-                  href="https://maps.app.goo.gl/eCoc9kvNjF6GxmUc9"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <MapPin className="mr-2 h-4 w-4 shrink-0 text-primary group-hover:text-white" />
-                  <span>Open Location in Google Maps (Jogoo, Kisii)</span>
-                </a>
-              </Button>
+
+              {/* Action Buttons: Live Directions & Location Pin */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
+                <Button asChild variant="default" className="w-full h-11 text-xs sm:text-sm font-semibold shadow-md gap-2">
+                  <a
+                    href={
+                      userLocation
+                        ? `https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=Jogoo,+Kisii,+Kenya`
+                        : `https://www.google.com/maps/dir/?api=1&destination=Jogoo,+Kisii,+Kenya`
+                    }
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Navigation className="h-4 w-4 shrink-0" />
+                    <span>Start GPS Directions</span>
+                  </a>
+                </Button>
+
+                <Button asChild variant="outline" className="w-full h-11 text-xs sm:text-sm font-semibold shadow-sm hover:bg-secondary transition-all">
+                  <a
+                    href="https://maps.app.goo.gl/eCoc9kvNjF6GxmUc9"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <MapPin className="mr-1.5 h-4 w-4 shrink-0 text-primary" />
+                    <span>View Location Pin</span>
+                  </a>
+                </Button>
+              </div>
             </div>
           </div>
         </div>

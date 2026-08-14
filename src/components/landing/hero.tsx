@@ -23,7 +23,7 @@ const Hero = () => {
   const plugin = React.useRef(Autoplay({ delay: 4500, stopOnInteraction: true }));
 
   return (
-    <section id="home" className="relative min-h-[580px] h-[88vh] max-h-[860px] w-full py-0 overflow-hidden">
+    <section id="home" className="relative min-h-[540px] h-[85svh] sm:h-[88vh] max-h-[860px] w-full py-0 overflow-hidden">
       {/* Background Image Carousel - Crystal Clear High-Definition */}
       <Carousel
         plugins={[plugin.current]}
@@ -37,13 +37,13 @@ const Hero = () => {
         <CarouselContent className="h-full">
           {heroImages.map((image, index) => (
             <CarouselItem key={index} className="h-full">
-              <div className="relative h-[88vh] min-h-[580px] max-h-[860px] w-full">
+              <div className="relative h-[85svh] sm:h-[88vh] min-h-[540px] max-h-[860px] w-full">
                 <Image
                   src={image.src}
                   alt={image.alt}
                   fill
                   quality={95}
-                  sizes="100vw"
+                  sizes="(max-width: 768px) 100vw, 100vw"
                   className="object-cover object-center"
                   data-ai-hint={image.hint}
                   priority={index === 0}
@@ -55,54 +55,59 @@ const Hero = () => {
       </Carousel>
 
       {/* Crystal Clear Light Vignette Overlay - Keeps photo vivid while ensuring high text legibility */}
-      <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/40 via-black/20 to-black/60" />
+      <div className="absolute inset-0 z-10 bg-gradient-to-b from-black/50 via-black/25 to-black/70" />
 
-      {/* Full-width Screen Content - No Max Width Container Constraint */}
-      <div className="relative z-20 w-full h-full flex flex-col items-center justify-center px-4 sm:px-8 md:px-12 lg:px-16 text-center text-white">
-        <h1 className="font-headline text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight w-full drop-shadow-[0_4px_16px_rgba(0,0,0,0.8)]">
+      {/* Full-width Screen Content - Responsive Spacing & Padding for Phones and Desktops */}
+      <div className="relative z-20 w-full h-full flex flex-col items-center justify-center px-4 sm:px-8 md:px-12 lg:px-16 py-8 sm:py-12 text-center text-white">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-white text-[11px] sm:text-xs font-semibold uppercase tracking-wider mb-3 sm:mb-4 shadow-sm">
+          <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5 text-amber-300" />
+          <span>Premier Outside Catering in Kisii</span>
+        </div>
+
+        <h1 className="font-headline text-2xl xs:text-3xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight w-full drop-shadow-[0_3px_12px_rgba(0,0,0,0.9)] max-w-5xl leading-tight">
           Delicious Moments, Unforgettable Events
         </h1>
 
-        <p className="mt-4 sm:mt-6 w-full max-w-5xl font-body text-base sm:text-lg md:text-2xl lg:text-3xl text-neutral-100 font-medium drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)] leading-relaxed">
-          Experience gourmet culinary excellence with Riziki Caterers. Authentic African delicacies, Swahili feasts, and continental banquets crafted for your special day.
+        <p className="mt-3 sm:mt-5 w-full max-w-3xl font-body text-xs sm:text-base md:text-xl lg:text-2xl text-neutral-100 font-medium drop-shadow-[0_2px_8px_rgba(0,0,0,0.85)] leading-relaxed">
+          Experience culinary excellence with Riziki Caterers. Authentic African delicacies, Swahili feasts, and continental banquets crafted for your special day.
         </p>
 
         {/* Responsive CTA Buttons */}
-        <div className="mt-8 sm:mt-10 flex flex-col sm:flex-row items-center justify-center gap-4 w-full sm:w-auto">
+        <div className="mt-6 sm:mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto max-w-xs sm:max-w-none">
           <Button
             asChild
             size="lg"
-            className="w-full sm:w-auto h-13 px-8 text-base sm:text-lg font-bold shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:scale-105 transition-transform"
+            className="w-full sm:w-auto h-11 sm:h-13 px-6 sm:px-8 text-sm sm:text-base font-bold shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:scale-105 transition-transform"
           >
-            <Link href="#contact">Book Your Event</Link>
+            <a href="#contact">Book Your Event</a>
           </Button>
 
           <Button
             asChild
             size="lg"
             variant="outline"
-            className="w-full sm:w-auto h-13 px-8 text-base sm:text-lg font-bold bg-white/20 hover:bg-white/30 text-white border-white/60 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:scale-105 transition-transform gap-2.5"
+            className="w-full sm:w-auto h-11 sm:h-13 px-6 sm:px-8 text-sm sm:text-base font-bold bg-white/20 hover:bg-white/30 text-white border-white/60 backdrop-blur-md shadow-[0_4px_20px_rgba(0,0,0,0.4)] hover:scale-105 transition-transform gap-2"
           >
             <a href="https://wa.me/254797119986" target="_blank" rel="noopener noreferrer">
-              <WhatsAppIcon className="h-6 w-6" />
+              <WhatsAppIcon className="h-5 w-5 sm:h-6 sm:w-6" />
               Chat on WhatsApp
             </a>
           </Button>
         </div>
 
-        {/* Full-width Features Row */}
-        <div className="mt-10 sm:mt-14 flex flex-wrap items-center justify-center gap-3 sm:gap-6 w-full text-xs sm:text-base font-semibold">
-          <div className="flex items-center gap-2 rounded-full bg-black/40 backdrop-blur-md px-4 py-2 border border-white/20 shadow-md">
-            <Award className="h-4 w-4 sm:h-5 sm:w-5 text-amber-400 shrink-0" />
+        {/* Responsive Features Row */}
+        <div className="mt-6 sm:mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-4 w-full text-[11px] sm:text-sm md:text-base font-semibold">
+          <div className="flex items-center gap-1.5 rounded-full bg-black/45 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 border border-white/20 shadow-md">
+            <Award className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-amber-400 shrink-0" />
             <span>Top-Rated Quality</span>
           </div>
-          <div className="flex items-center gap-2 rounded-full bg-black/40 backdrop-blur-md px-4 py-2 border border-white/20 shadow-md">
-            <Utensils className="h-4 w-4 sm:h-5 sm:w-5 text-emerald-400 shrink-0" />
-            <span>Custom Event Menus</span>
+          <div className="flex items-center gap-1.5 rounded-full bg-black/45 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 border border-white/20 shadow-md">
+            <Utensils className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-400 shrink-0" />
+            <span>Custom Menus</span>
           </div>
-          <div className="flex items-center gap-2 rounded-full bg-black/40 backdrop-blur-md px-4 py-2 border border-white/20 shadow-md">
-            <Sparkles className="h-4 w-4 sm:h-5 sm:w-5 text-primary shrink-0" />
-            <span>All Event Sizes & Celebrations</span>
+          <div className="flex items-center gap-1.5 rounded-full bg-black/45 backdrop-blur-md px-3 py-1.5 sm:px-4 sm:py-2 border border-white/20 shadow-md">
+            <Sparkles className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-primary shrink-0" />
+            <span>Grand & Intimate Feasts</span>
           </div>
         </div>
       </div>
