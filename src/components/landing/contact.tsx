@@ -431,8 +431,8 @@ const Contact = () => {
                   <a
                     href={
                       userLocation
-                        ? `https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=Jogoo,+Kisii,+Kenya`
-                        : `https://www.google.com/maps/dir/?api=1&destination=Jogoo,+Kisii,+Kenya`
+                        ? `https://www.google.com/maps/dir/?api=1&origin=${userLocation.lat},${userLocation.lng}&destination=https://maps.app.goo.gl/sAfYor5CRsN8QUag9`
+                        : `https://maps.app.goo.gl/sAfYor5CRsN8QUag9`
                     }
                     target="_blank"
                     rel="noopener noreferrer"
@@ -444,7 +444,7 @@ const Contact = () => {
 
                 <Button asChild variant="outline" className="w-full h-11 text-xs sm:text-sm font-semibold shadow-sm hover:bg-secondary transition-all">
                   <a
-                    href="https://maps.app.goo.gl/eCoc9kvNjF6GxmUc9"
+                    href="https://maps.app.goo.gl/sAfYor5CRsN8QUag9"
                     target="_blank"
                     rel="noopener noreferrer"
                   >
