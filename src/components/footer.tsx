@@ -2,16 +2,14 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Phone, Mail, MapPin, UserCheck } from 'lucide-react';
 import WhatsAppIcon from './icons/whatsapp-icon';
-import { FacebookIcon, TikTokIcon } from './icons/social-icons';
+import { FacebookIcon, TikTokIcon, InstagramIcon } from './icons/social-icons';
 
-// =========================================================================
-// SOCIAL MEDIA LINKS CONFIGURATION:
-// You can paste your official social media URLs directly into these constants:
-// =========================================================================
+
 export const SOCIAL_LINKS = {
-  facebook: 'https://www.facebook.com', // <-- Paste your Facebook page URL here
-  tiktok: 'https://www.tiktok.com',     // <-- Paste your TikTok profile URL here
-  whatsapp: 'https://wa.me/254797119986', // <-- Primary WhatsApp booking link
+  facebook: 'https://www.fb.com/l/6lp1kJRRR',
+  instagram: 'https://www.instagram.com/sasatifednardriziki?utm_source=qr&igsh=MW83anhtbXZkcHpxaw==&igsi=MW83anhtbXZkcHpxaw==',
+  tiktok: 'https://www.tiktok.com/@feddyrizikiceo?_r=1&_t=ZS-98w0B8U2LsF',
+  whatsapp: 'https://wa.me/254797119986',
 };
 
 const Footer = () => {
@@ -39,7 +37,7 @@ const Footer = () => {
               <span>Director & CEO: <strong className="text-white font-semibold">Ferdnant Sasati</strong></span>
             </div>
 
-            {/* Social Media Links (TikTok & Facebook) */}
+            {/* Social Media Links (Facebook, Instagram, TikTok & WhatsApp) */}
             <div className="pt-2">
               <div className="text-xs font-semibold text-neutral-400 uppercase tracking-wider mb-2.5">
                 Follow Us
@@ -53,6 +51,15 @@ const Footer = () => {
                   className="h-9 w-9 rounded-full bg-neutral-800 hover:bg-[#1877F2] text-neutral-300 hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm hover:scale-110"
                 >
                   <FacebookIcon className="h-4 w-4" />
+                </a>
+                <a
+                  href={SOCIAL_LINKS.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Follow Riziki Caterers on Instagram"
+                  className="h-9 w-9 rounded-full bg-neutral-800 hover:bg-[#E4405F] text-neutral-300 hover:text-white flex items-center justify-center transition-all duration-200 shadow-sm hover:scale-110"
+                >
+                  <InstagramIcon className="h-4 w-4" />
                 </a>
                 <a
                   href={SOCIAL_LINKS.tiktok}

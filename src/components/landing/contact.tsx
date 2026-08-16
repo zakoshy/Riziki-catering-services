@@ -94,7 +94,7 @@ const Contact = () => {
 
       // 2. Prepare WhatsApp direct message link using primary WhatsApp number (0797119986)
       const summaryMessage = encodeURIComponent(
-        `Hello Ferdnant Sasati (CEO - Riziki Caterers)!\nI have submitted a booking inquiry on your website:\n\n` +
+        `Hello Fednard Sasati (CEO - Riziki Caterers)!\nI have submitted a booking inquiry on your website:\n\n` +
         `• Name: ${formData.name}\n` +
         `• Phone: ${formData.phone}\n` +
         `• Email: ${formData.email || 'N/A'}\n` +
@@ -316,7 +316,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <div className="text-[11px] font-bold uppercase tracking-wider text-primary">Director & CEO</div>
-                  <h3 className="font-headline text-lg font-bold text-foreground">Ferdnant Sasati</h3>
+                  <h3 className="font-headline text-lg font-bold text-foreground">Fednard Sasati</h3>
                   <div className="text-xs text-muted-foreground">Founder & Managing Director</div>
                 </div>
               </div>
